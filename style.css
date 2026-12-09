@@ -870,6 +870,46 @@ textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   .to-top, .to-top:hover, .js .to-top:not(.is-visible) { transform: none; }
 }
 
+/* ---------- Seta de rolar ----------
+   No topo da seção Sobre, centralizada, na faixa que aparece na primeira
+   tela: indica que a página continua.
+   Só no desktop; some quando a pessoa rola (classe .is-hidden, script.js). */
+#sobre { position: relative; }
+.scroll-hint {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  border-radius: 50%;
+  color: var(--text-2);
+  animation: hint-in 0.6s ease 1s both;
+  transition: opacity 0.3s ease, visibility 0.3s;
+}
+.scroll-hint .ico { width: 40px; height: 40px; animation: hint-bob 2s ease-in-out 1.6s infinite; }
+.scroll-hint:hover { color: var(--ink); }
+.scroll-hint.is-hidden { opacity: 0; visibility: hidden; }
+
+@keyframes hint-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes hint-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(8px); }
+}
+@media (max-width: 767px) {
+  .scroll-hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint .ico { animation: none; }
+}
+
 /* ---------- Interruptor de tema ----------
    Pílula escura com uma bolinha clara que leva o ícone do tema atual
    (Tabler Icons). Ao trocar, a bolinha desliza e gira 360°, e no meio do

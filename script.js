@@ -100,6 +100,21 @@
   update();
 })();
 
+// Seta de rolar no hero: some assim que a pessoa começa a rolar a página.
+(function () {
+  var hint = document.querySelector('.scroll-hint');
+  if (!hint) return;
+
+  function update() {
+    var hidden = window.scrollY > 40;
+    hint.classList.toggle('is-hidden', hidden);
+    if (hidden) window.removeEventListener('scroll', update);
+  }
+
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+
 // Interruptor de tema: alterna html[data-theme] e guarda a escolha.
 (function () {
   var root = document.documentElement;
