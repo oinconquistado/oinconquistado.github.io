@@ -1031,3 +1031,50 @@ html:not([data-theme="dark"]) .stars { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   .stars { animation: none; }
 }
+
+/* ---------- Aviso de cookies ----------
+   Barra fixa embaixo, acima do botão de voltar ao topo.
+   Fica escondida (atributo hidden) até o script.js decidir mostrá-la. */
+.cookie-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  background: var(--bg-alt);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -6px 16px var(--shadow);
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.cookie-bar[hidden] { display: none; }
+.cookie-bar-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px 32px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+.cookie-text { margin: 0; flex: 1 1 auto; }
+.cookie-actions { display: flex; gap: 12px; flex-shrink: 0; }
+.cookie-actions .btn { cursor: pointer; }
+.cookie-actions .btn-secondary { background: transparent; }
+
+/* Link "Cookies" do rodapé: botão com cara de link. */
+.cookie-reopen {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.cookie-reopen:hover { color: var(--hover); }
+
+@media (max-width: 767px) {
+  .cookie-bar-inner { flex-direction: column; align-items: stretch; }
+  .cookie-actions .btn { flex: 1 1 0; justify-content: center; }
+}

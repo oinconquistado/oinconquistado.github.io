@@ -186,3 +186,32 @@
     layer.el.style.setProperty('--stars', shadows.join(','));
   });
 })();
+
+// Aviso de cookies: mostra a barra até a pessoa escolher, guarda a escolha
+// e repassa ao Clarity. O link "Cookies" do rodapé reabre a barra.
+(function () {
+  var bar = document.querySelector('.cookie-bar');
+  if (!bar) return;
+  var KEY = 'cookie-consent';
+  var choice = null;
+  try { choice = localStorage.getItem(KEY); } catch (e) {}
+
+  function show() { bar.hidden = false; }
+
+  bar.addEventListener('click', function (event) {
+    var button = event.target.closest('[data-consent]');
+    if (!button) return;
+    var value = button.getAttribute('data-consent');
+    try { localStorage.setItem(KEY, value); } catch (e) {}
+    if (window.clarity) {
+      window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: value });
+      if (value === 'denied') window.clarity('consent', false); // apaga cookies já gravados
+    }
+    bar.hidden = true;
+  });
+
+  var reopen = document.querySelector('.cookie-reopen');
+  if (reopen) reopen.addEventListener('click', show);
+
+  if (choice !== 'granted' && choice !== 'denied') show();
+})();

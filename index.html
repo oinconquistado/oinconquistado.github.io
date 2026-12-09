@@ -22,8 +22,23 @@
   })(document.documentElement);
 </script>
 <script src="script.js" defer></script>
-<!-- Umami: estatísticas de visitas, sem cookies. -->
-<script defer src="https://cloud.umami.is/script.js" data-website-id="130621c7-d138-427e-be0e-c8193f4052b9"></script>
+<!-- Microsoft Clarity: estatísticas de visitas, mapas de calor e gravações de sessão. -->
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "zqkt4e2zsf");
+  // Repassa ao Clarity a escolha salva na barra de cookies (script.js).
+  // Sem escolha, vale o padrão configurado no painel do Clarity.
+  (function () {
+    var choice = null;
+    try { choice = localStorage.getItem('cookie-consent'); } catch (e) {}
+    if (choice === 'granted' || choice === 'denied') {
+      window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: choice });
+    }
+  })();
+</script>
 </head>
 <body id="topo">
 
@@ -466,12 +481,23 @@
         <li><a class="icon-link" href="https://github.com/oinconquistado"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li>
       </ul>
     </div>
-    <p class="footer-copy">© 2026 Sebastião Neto</p>
+    <p class="footer-copy">© 2026 Sebastião Neto · <button class="cookie-reopen" type="button">Cookies</button></p>
   </div>
 </footer>
 
 <!-- Botão flutuante de voltar ao topo; aparece depois da primeira tela (script.js). -->
 <a class="to-top" href="#topo" aria-label="Voltar ao topo"><svg class="ico" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+
+<!-- Aviso de cookies: barra fixa embaixo; aparece até a pessoa escolher (script.js). -->
+<div class="cookie-bar" role="region" aria-label="Aviso de cookies" hidden>
+  <div class="cookie-bar-inner container">
+    <p class="cookie-text">Este site usa cookies do Microsoft Clarity para entender como as visitas usam a página (cliques, rolagem e gravações de sessão anônimas). Você aceita?</p>
+    <div class="cookie-actions">
+      <button class="btn btn-secondary" type="button" data-consent="denied">Recusar</button>
+      <button class="btn btn-primary" type="button" data-consent="granted">Aceitar</button>
+    </div>
+  </div>
+</div>
 
 </body>
 </html>
