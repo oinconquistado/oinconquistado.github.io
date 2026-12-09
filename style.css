@@ -135,11 +135,19 @@ a { color: #313131; text-underline-offset: 4px; }
 
 .link-dark { color: #f1fa8c; }
 
-/* ---------- Cabeçalho ---------- */
-.site-header { border-bottom: 1px solid #c2c2c2; background: #ffffff; }
+/* ---------- Cabeçalho ----------
+   Ocupa a largura toda da janela: o menu encosta no canto direito. */
+:root {
+  --header-h: max(72px, 12vh);
+  --peek: 96px; /* quanto da próxima seção aparece na primeira tela */
+}
+
+.site-header { background: #ffffff; }
 
 .site-nav {
-  min-height: 64px;
+  min-height: var(--header-h);
+  box-sizing: border-box;
+  padding: 8px clamp(24px, 2.5vw, 48px);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -160,37 +168,67 @@ a { color: #313131; text-underline-offset: 4px; }
 }
 
 .nav-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   min-height: 44px;
   color: #4a4a4a;
   text-decoration: none;
+  transition: color 0.2s ease;
 }
+/* Sublinhado que cresce do centro no hover */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 2px;
+  background: #242424;
+  transform: scaleX(0);
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.nav-link .ico { transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.nav-link:hover::after,
+.nav-link:focus-visible::after { transform: scaleX(1); }
+.nav-link:hover .ico,
+.nav-link:focus-visible .ico { transform: translateY(-3px) rotate(-8deg); }
 
-/* ---------- Hero ---------- */
+.nav-list .btn {
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+.nav-list .btn .ico { transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.nav-list .btn:hover {
+  background: #313131;
+  color: #f5f5f5;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(36, 36, 36, 0.18);
+}
+.nav-list .btn:hover .ico { transform: translateX(2px) rotate(-8deg); }
+
+/* ---------- Hero ----------
+   Texto à esquerda e foto num círculo à direita, centralizados na altura.
+   Topo + hero ocupam a primeira tela, menos uma faixa (--peek) que deixa
+   o começo da seção Sobre visível e convida a rolar. */
 .hero {
-  padding-top: 96px;
-  padding-bottom: 128px;
+  min-height: calc(100vh - var(--header-h) - var(--peek));
+  min-height: calc(100svh - var(--header-h) - var(--peek));
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 48px 24px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
 }
 
 .hero-main {
-  flex: 7 1 480px;
+  flex: 1 1 480px;
   min-width: 0;
+  max-width: 760px;
+  padding: 48px 0;
   display: flex;
   flex-direction: column;
   gap: 24px;
-}
-
-.hero-aside {
-  flex: 5 1 300px;
-  min-width: 0;
-  display: flex;
-  justify-content: flex-end;
 }
 
 .location {
@@ -217,14 +255,21 @@ a { color: #313131; text-underline-offset: 4px; }
 }
 
 /* Imagens */
+/* Foto do hero: o círculo é a máscara. */
+.photo-frame {
+  flex: none;
+  width: clamp(240px, 30vw, 400px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #e6e6e6;
+}
 .photo {
   display: block;
   width: 100%;
-  max-width: 380px;
-  height: auto;
-  aspect-ratio: 4 / 5;
+  height: 100%;
   object-fit: cover;
-  background: #e6e6e6;
+  object-position: 60% 45%;
 }
 .shot {
   display: block;
@@ -381,36 +426,80 @@ a { color: #313131; text-underline-offset: 4px; }
 .section-dark .tech { color: #c2c2c2; }
 .section-dark .chip { border-color: #f5f5f5; }
 
-/* ---------- 04 Projetos ---------- */
+/* ---------- 04 Projetos ----------
+   Faixa escura da altura da tela, com textura em CSS sob um degradê,
+   e três cards iguais com borda clara e fundo translúcido. */
+.projects-band {
+  background:
+    linear-gradient(180deg, rgba(14, 14, 14, 0.9) 46%, rgba(49, 49, 49, 0.85) 100%),
+    repeating-linear-gradient(45deg, rgba(245, 245, 245, 0.12) 0 1px, transparent 1px 14px),
+    repeating-linear-gradient(-45deg, rgba(245, 245, 245, 0.12) 0 1px, transparent 1px 14px),
+    #242424;
+}
+.projects-band .section-inner {
+  min-height: 100vh;
+  min-height: 100svh;
+  box-sizing: border-box;
+  justify-content: center;
+}
+
 .projects {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   align-items: stretch;
-  gap: 48px 24px;
+  gap: 32px clamp(24px, 4vw, 64px);
 }
 .project {
-  flex: 1 1 300px;
   min-width: 0;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 16px 16px 24px;
+  border: 1px solid #f5f5f5;
+  background: rgba(33, 33, 33, 0.5);
+  text-align: center;
 }
-.project-offset { margin-top: 96px; }
 
 .kicker { margin: 16px 0 0; color: #9a9a9a; }
-.project .h3 { margin-top: 8px; }
-.project-desc { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #c2c2c2; }
+.project .h3 { margin-top: 8px; text-transform: uppercase; }
+.project .h3::after {
+  content: "";
+  display: block;
+  width: 150px;
+  max-width: 100%;
+  height: 1px;
+  margin: 8px auto 0;
+  background: #bfbfbf;
+}
+.project-desc {
+  margin: 16px 0 0;
+  width: 90%;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #c2c2c2;
+}
 
-.project-foot { margin-top: auto; padding-top: 24px; }
-.project-foot .techs { margin: 0; border-top: 1px solid #4a4a4a; padding: 12px 0; }
-.project-links {
+.project-foot { width: 100%; margin-top: auto; padding-top: 24px; }
+.project-foot .techs {
   margin: 0;
   border-top: 1px solid #4a4a4a;
-  padding-top: 4px;
-  font-size: 14px;
-  line-height: 1.5;
+  padding: 16px 0;
+  justify-content: center;
+}
+.project-links {
+  margin: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0 24px;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-ghost {
+  border-color: #e6e6e6;
+  border-radius: 0;
+  padding: 0 16px;
+  color: #f5f5f5;
 }
 
 /* ---------- 06 Contato ---------- */
@@ -487,6 +576,7 @@ a:hover { color: #44475a; }
 .btn-secondary:hover { background: #f5f5f5; color: #242424; }
 .btn-primary:hover { background: #44475a; border-color: #44475a; color: #f5f5f5; }
 .link-dark:hover { color: #8be9fd; }
+.btn-ghost:hover { background: #f5f5f5; border-color: #f5f5f5; color: #242424; }
 .btn-primary-dark:hover { background: #e6e6e6; border-color: #e6e6e6; color: #242424; }
 
 a:focus-visible,
@@ -501,6 +591,12 @@ textarea:focus-visible { outline: 2px solid #242424; outline-offset: 2px; }
 .site-footer a:focus-visible { outline-color: #f5f5f5; }
 
 /* ---------- Responsivo (sempre por último) ---------- */
+@media (max-width: 900px) {
+  .hero { min-height: 0; padding-bottom: 96px; }
+  .photo-frame { width: 220px; }
+  .projects-band .section-inner { min-height: 0; }
+}
+
 @media (max-width: 767px) {
   .display { font-size: 55px; }
 }
@@ -526,4 +622,53 @@ textarea:focus-visible { outline: 2px solid #242424; outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
   .js .fade-in { transform: none; transition: opacity 0.3s ease; transition-delay: 0s; }
+}
+
+/* ---------- Entrada da primeira seção ----------
+   Ao carregar: o menu desce, o texto do hero sobe em cascata
+   e a foto cresce de leve. Só CSS; quem pede menos movimento vê só o fade. */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes hero-drop {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes hero-zoom {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: none; }
+}
+
+.site-nav { animation: hero-drop 0.6s ease-out both; }
+
+.hero-main > * {
+  animation: hero-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.hero-main > :nth-child(1) { animation-delay: 0.10s; }
+.hero-main > :nth-child(2) { animation-delay: 0.20s; }
+.hero-main > :nth-child(3) { animation-delay: 0.30s; }
+.hero-main > :nth-child(4) { animation-delay: 0.40s; }
+.hero-main > :nth-child(5) { animation-delay: 0.50s; }
+.hero-main > :nth-child(6) { animation-delay: 0.60s; }
+
+.hero .photo-frame {
+  animation: hero-zoom 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav,
+  .hero-main > *,
+  .hero .photo-frame {
+    animation-name: fade-only;
+    animation-duration: 0.4s;
+  }
+  @keyframes fade-only {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link:hover .ico, .nav-list .btn:hover, .nav-list .btn:hover .ico { transform: none; }
 }
