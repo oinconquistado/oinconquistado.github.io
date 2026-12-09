@@ -433,7 +433,6 @@ a { color: var(--ink-2); text-underline-offset: 4px; }
   color: var(--text-2);
 }
 @media (max-width: 900px) { .skills { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px) { .skills { grid-template-columns: 1fr; } }
 
 /* ---------- 03 Experiência ----------
    Linha do tempo vertical entre a data e o conteúdo. A linha cinza é o
@@ -702,8 +701,64 @@ textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   .projects-band .section-inner { min-height: 0; }
 }
 
+/* Celular: topo em uma linha, foto em cima no hero, seções mais curtas
+   e a Stack em lista compacta (ícone à esquerda). */
 @media (max-width: 767px) {
-  .display { font-size: 55px; }
+  :root { --header-h: 64px; }
+
+  /* Topo: só o interruptor e o Baixar CV. As seções estão no rodapé
+     e o WhatsApp está no hero. */
+  .site-nav {
+    min-height: var(--header-h);
+    flex-wrap: nowrap;
+    padding: 8px 24px;
+  }
+  .nav-list .nav-item-section,
+  .nav-list .nav-item-whatsapp { display: none; }
+
+  /* Hero: foto pequena acima do nome. */
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 24px;
+    padding-top: 16px;
+    padding-bottom: 64px;
+  }
+  .hero-main { flex: none; padding: 0; gap: 20px; }
+  .photo-frame { order: -1; width: 140px; }
+  .display { font-size: clamp(44px, 13vw, 55px); }
+  .lead { font-size: 18px; }
+  .actions .btn { flex: 1 1 100%; justify-content: center; }
+
+  /* Seções */
+  .section-inner { padding-top: 64px; padding-bottom: 64px; gap: 32px; }
+  .section-title { font-size: 32px; }
+  .stats { margin-top: 40px; }
+  /* Sobre: sem a coluna de fatos (base, formação, idiomas, estudo). */
+  .facts { display: none; }
+
+  /* Stack: uma coluna, ícone à esquerda do título e do texto. */
+  .skills { grid-template-columns: 1fr; gap: 32px; }
+  .skill {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: start;
+    text-align: left;
+    padding: 0;
+  }
+  .skill-ico { grid-row: 1 / span 2; width: 48px; height: 48px; }
+  .skill .h3 { margin: 0; font-size: 24px; }
+  .skill p { max-width: none; margin-top: 8px; }
+
+  /* Experiência */
+  .timeline > li { padding-top: 16px; padding-bottom: 32px; }
+  .timeline .h3 { font-size: 26px; }
+
+  /* Projetos: texto alinhado à esquerda (justificado abre buracos). */
+  .projects { gap: 56px; }
+  .project-desc { text-align: left; hyphens: manual; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -723,6 +778,10 @@ textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .js .fade-in.visible {
   opacity: 1;
   transform: translateY(0);
+}
+/* No celular o deslocamento é menor. */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .js .fade-in:not(.visible) { transform: translateY(24px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
