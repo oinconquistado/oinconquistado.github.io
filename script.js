@@ -127,7 +127,9 @@
     // a partir do canto superior esquerdo até cobrir a tela.
     if (document.startViewTransition) {
       var radius = Math.hypot(window.innerWidth, window.innerHeight);
+      root.classList.add('theme-switching');
       var transition = document.startViewTransition(function () { apply(next); });
+      transition.finished.finally(function () { root.classList.remove('theme-switching'); });
       transition.ready.then(function () {
         root.animate(
           { clipPath: ['circle(0px at 0 0)', 'circle(' + radius + 'px at 0 0)'] },

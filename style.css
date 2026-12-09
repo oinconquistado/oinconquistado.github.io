@@ -812,42 +812,56 @@ textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 }
 
 /* ---------- Interruptor de tema ----------
-   Pílula escura com sol e lua (Tabler Icons); a bolinha clara desliza e cobre
-   o ícone do tema atual, deixando à mostra o do tema para onde se vai. */
+   Pílula escura com uma bolinha clara que leva o ícone do tema atual
+   (Tabler Icons). Ao trocar, a bolinha desliza e gira 360°, e no meio do
+   giro o sol vira lua (ou a lua vira sol). */
 .tumbler {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 56px;
-  height: 30px;
+  display: block;
+  width: 60px;
+  height: 32px;
   box-sizing: border-box;
-  padding: 0 7px;
+  padding: 0;
   border: 1px solid #4a4a4a;
-  border-radius: 30px;
+  border-radius: 32px;
   background: #313131;
-  color: #c2c2c2;
   cursor: pointer;
 }
-.tumbler .ico { width: 16px; height: 16px; }
 /* No canto superior esquerdo da barra; os links seguem à direita. */
 .site-nav > .tumbler { margin-right: auto; }
 .tumbler-knob {
   position: absolute;
-  top: 4px;
-  left: 4px;
-  width: 20px;
-  height: 20px;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   background: #f5f5f5;
-  transition: transform 0.5s ease;
+  color: #313131;
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
   will-change: transform;
 }
-html[data-theme="dark"] .tumbler-knob { transform: translateX(26px); }
-html.theme-anim .tumbler-knob { transition: transform 0.5s ease, background-color 0.5s ease !important; }
+html[data-theme="dark"] .tumbler-knob { transform: translateX(28px) rotate(360deg); }
+
+/* Os dois ícones ficam sobrepostos no centro da bolinha; só um aparece. */
+.tumbler-knob .ico {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  transition: opacity 0.2s ease 0.2s, transform 0.4s ease 0.1s;
+}
+.tumbler-knob .ico-moon { opacity: 0; transform: scale(0.4) rotate(-90deg); }
+html[data-theme="dark"] .tumbler-knob .ico-sun { opacity: 0; transform: scale(0.4) rotate(90deg); }
+html[data-theme="dark"] .tumbler-knob .ico-moon { opacity: 1; transform: none; }
+
+html.theme-anim .tumbler-knob { transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1) !important; }
+html.theme-anim .tumbler-knob .ico { transition: opacity 0.2s ease 0.2s, transform 0.4s ease 0.1s !important; }
 .tumbler:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
-  .tumbler-knob { transition: none; }
+  .tumbler-knob, .tumbler-knob .ico { transition: none; }
 }
 
 /* ---------- Troca de tema em círculo ----------
@@ -860,6 +874,12 @@ html.theme-anim .tumbler-knob { transition: transform 0.5s ease, background-colo
 }
 ::view-transition-old(root) { z-index: 1; }
 ::view-transition-new(root) { z-index: 2; }
+/* Durante a troca em círculo, o tema novo entra pronto: sem transições de
+   cor (que deixariam a área revelada ainda com as cores antigas). Só o
+   interruptor continua animando. */
+html.theme-switching *:not(.tumbler-knob):not(.tumbler-knob *),
+html.theme-switching *::before,
+html.theme-switching *::after { transition: none !important; }
 
 /* ---------- Céu estrelado (tema escuro) ----------
    Baseado em "Parallax Star background in CSS" (CodePen sarazond/LYGbwj),
@@ -875,9 +895,10 @@ html.theme-anim .tumbler-knob { transition: transform 0.5s ease, background-colo
   pointer-events: none;
   background: radial-gradient(ellipse at bottom, #313131 0%, #242424 70%);
   opacity: 0;
-  transition: opacity 0.7s ease;
 }
 html[data-theme="dark"] .sky { opacity: 1; }
+/* Sem View Transitions, o céu acompanha a troca suave das cores. */
+html.theme-anim .sky { transition: opacity 0.5s ease !important; }
 main { position: relative; z-index: 1; }
 
 .stars {
