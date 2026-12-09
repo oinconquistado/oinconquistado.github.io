@@ -8,9 +8,7 @@
     '.stats li',
     '.skill',
     '.timeline > li',
-    '.project',
-    '.contact-list',
-    '.contact-form'
+    '.project'
   ].join(',');
 
   var STAGGER = 0.08; // segundos entre irmãos que aparecem juntos

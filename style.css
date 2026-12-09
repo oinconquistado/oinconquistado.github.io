@@ -35,6 +35,7 @@ a { color: #313131; text-underline-offset: 4px; }
 }
 .ico-lg { width: 24px; height: 24px; }
 .ico-inline { vertical-align: -5px; margin-right: 8px; }
+.ico-fill { fill: currentColor; stroke: none; }
 
 .ico-brand {
   width: 24px;
@@ -119,12 +120,6 @@ a { color: #313131; text-underline-offset: 4px; }
   text-decoration: none;
 }
 .btn-primary { background: #313131; color: #f5f5f5; }
-.btn-primary-dark {
-  border-color: #f5f5f5;
-  background: #f5f5f5;
-  color: #242424;
-  cursor: pointer;
-}
 
 .icon-link {
   display: inline-flex;
@@ -502,46 +497,6 @@ a { color: #313131; text-underline-offset: 4px; }
   color: #f5f5f5;
 }
 
-/* ---------- 06 Contato ---------- */
-.contact-cols { gap: 48px 24px; }
-
-.contact-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  align-self: flex-start;
-  font-size: 14px;
-  line-height: 1.5;
-  border-bottom: 1px solid #4a4a4a;
-}
-.contact-list li { border-top: 1px solid #4a4a4a; padding: 4px 0; }
-.tabular { font-variant-numeric: tabular-nums; }
-
-.contact-form {
-  max-width: 640px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-.form-row { display: flex; flex-wrap: wrap; gap: 24px; }
-.field { display: flex; flex-direction: column; gap: 8px; }
-.form-row .field { flex: 1 1 240px; }
-.field label { font-weight: 600; font-size: 14px; line-height: 1.5; }
-
-.input {
-  height: 44px;
-  box-sizing: border-box;
-  padding: 0 12px;
-  border: 2px solid #f5f5f5;
-  border-radius: 10px;
-  background: #242424;
-  font: inherit;
-  color: #f5f5f5;
-}
-textarea.input { height: auto; padding: 12px; resize: vertical; }
-
 /* ---------- Rodapé ---------- */
 .site-footer {
   background: #313131;
@@ -577,7 +532,6 @@ a:hover { color: #44475a; }
 .btn-primary:hover { background: #44475a; border-color: #44475a; color: #f5f5f5; }
 .link-dark:hover { color: #8be9fd; }
 .btn-ghost:hover { background: #f5f5f5; border-color: #f5f5f5; color: #242424; }
-.btn-primary-dark:hover { background: #e6e6e6; border-color: #e6e6e6; color: #242424; }
 
 a:focus-visible,
 button:focus-visible,
