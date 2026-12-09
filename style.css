@@ -1,24 +1,71 @@
 /* ==========================================================
    Sebastião Neto — Currículo
-   Cores: #242424 tinta · #313131 grafite · #4a4a4a / #6b6b6b texto secundário
-          #c2c2c2 linhas · #f5f5f5 fundo alternado
+   Cores: variáveis em "Tema" (claro e escuro, mesma escala de cinzas)
    Fontes: Vidaloka (títulos), Bebas Neue (rótulos), Fira Sans (texto), Roboto (botões)
    ========================================================== */
+
+/* ---------- Tema ----------
+   Mesma escala de cinzas nos dois temas, invertida no escuro.
+   O tema vem de html[data-theme], definido no <head> antes da pintura
+   (preferência salva ou a do sistema) e trocado pelo interruptor. */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;        /* fundo principal */
+  --bg-alt: #f5f5f5;    /* fundo alternado das seções e do rodapé */
+  --surface: #e6e6e6;   /* fundo de imagens enquanto carregam */
+  --line: #c2c2c2;      /* linhas finas */
+  --text-3: #6b6b6b;    /* texto terciário: datas, rótulos */
+  --text-2: #4a4a4a;    /* texto secundário */
+  --ink-2: #313131;     /* grafite: links, bordas, botões */
+  --ink: #242424;       /* tinta: texto principal */
+  --on-ink: #f5f5f5;    /* texto sobre botões escuros */
+  --hover: #44475a;     /* hover de links e botões escuros */
+  --shadow: rgba(36, 36, 36, 0.18);
+  --band: #ffffff;      /* fundo das seções comuns */
+  --band-alt: #f5f5f5;  /* fundo das seções alternadas e do rodapé */
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #242424;
+  --bg-alt: #313131;
+  --surface: #4a4a4a;
+  --line: #4a4a4a;
+  --text-3: #9a9a9a;
+  --text-2: #c2c2c2;
+  --ink-2: #e6e6e6;
+  --ink: #f5f5f5;
+  --on-ink: #242424;
+  --hover: #c2c2c2;
+  --shadow: rgba(0, 0, 0, 0.4);
+  /* No escuro, as seções deixam o céu estrelado aparecer: as comuns ficam
+     transparentes e as alternadas, grafite translúcido (escala mantida). */
+  --band: transparent;
+  --band-alt: rgba(49, 49, 49, 0.72);
+}
+
+/* Durante a troca de tema, cores mudam suavemente (classe posta pelo script.js). */
+html.theme-anim,
+html.theme-anim *,
+html.theme-anim *::before,
+html.theme-anim *::after {
+  transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease,
+              fill 0.5s ease, stroke 0.5s ease, outline-color 0.5s ease !important;
+}
 
 /* ---------- Base ---------- */
 html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: #ffffff;
-  color: #242424;
+  background: var(--bg);
+  color: var(--ink);
   font-family: 'Fira Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
-a { color: #313131; text-underline-offset: 4px; }
+a { color: var(--ink-2); text-underline-offset: 4px; }
 
 .sprite { display: none; }
 
@@ -62,7 +109,7 @@ a { color: #313131; text-underline-offset: 4px; }
   font-size: 20px;
   line-height: 1.2;
   letter-spacing: 0.04em;
-  color: #6b6b6b;
+  color: var(--text-3);
 }
 
 .display {
@@ -75,7 +122,7 @@ a { color: #313131; text-underline-offset: 4px; }
 
 .lead { margin: 0; max-width: 60ch; font-size: 20px; line-height: 1.5; }
 
-.body-text { margin: 0; max-width: 65ch; color: #4a4a4a; }
+.body-text { margin: 0; max-width: 65ch; color: var(--text-2); }
 
 .h3 {
   margin: 0;
@@ -93,10 +140,10 @@ a { color: #313131; text-underline-offset: 4px; }
   line-height: 1.33;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #6b6b6b;
+  color: var(--text-3);
 }
 
-.muted { color: #6b6b6b; }
+.muted { color: var(--text-3); }
 
 /* ---------- Botões e links ---------- */
 .btn {
@@ -106,7 +153,7 @@ a { color: #313131; text-underline-offset: 4px; }
   height: 44px;
   box-sizing: border-box;
   padding: 0 24px;
-  border: 2px solid #313131;
+  border: 2px solid var(--ink-2);
   border-radius: 10px;
   background: transparent;
   font-family: Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -114,10 +161,10 @@ a { color: #313131; text-underline-offset: 4px; }
   font-size: 14px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #242424;
+  color: var(--ink);
   text-decoration: none;
 }
-.btn-primary { background: #313131; color: #f5f5f5; }
+.btn-primary { background: var(--ink-2); color: var(--on-ink); }
 
 .icon-link {
   display: inline-flex;
@@ -134,7 +181,7 @@ a { color: #313131; text-underline-offset: 4px; }
   --peek: 96px; /* quanto da próxima seção aparece na primeira tela */
 }
 
-.site-header { background: #ffffff; }
+.site-header { position: relative; z-index: 1; }
 
 .site-nav {
   min-height: var(--header-h);
@@ -165,7 +212,7 @@ a { color: #313131; text-underline-offset: 4px; }
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  color: #4a4a4a;
+  color: var(--text-2);
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -177,7 +224,7 @@ a { color: #313131; text-underline-offset: 4px; }
   right: 0;
   bottom: 6px;
   height: 2px;
-  background: #242424;
+  background: var(--ink);
   transform: scaleX(0);
   transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -192,14 +239,14 @@ a { color: #313131; text-underline-offset: 4px; }
 }
 .nav-list .btn .ico { transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .nav-list .btn:hover {
-  background: #313131;
-  color: #f5f5f5;
+  background: var(--ink-2);
+  color: var(--on-ink);
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(36, 36, 36, 0.18);
+  box-shadow: 0 6px 16px var(--shadow);
 }
 .nav-list .btn:hover .ico { transform: translateX(2px) rotate(-8deg); }
 /* Baixar CV: botão escuro; no hover fica mais claro e a seta desce. */
-.nav-list .btn-cv:hover { background: #44475a; border-color: #44475a; }
+.nav-list .btn-cv:hover { background: var(--hover); border-color: var(--hover); }
 .nav-list .btn-cv:hover .ico { transform: translateY(2px); }
 
 /* ---------- Hero ----------
@@ -207,6 +254,8 @@ a { color: #313131; text-underline-offset: 4px; }
    Topo + hero ocupam a primeira tela, menos uma faixa (--peek) que deixa
    o começo da seção Sobre visível e convida a rolar. */
 .hero {
+  position: relative;
+  z-index: 1;
   min-height: calc(100vh - var(--header-h) - var(--peek));
   min-height: calc(100svh - var(--header-h) - var(--peek));
   display: flex;
@@ -233,7 +282,7 @@ a { color: #313131; text-underline-offset: 4px; }
   gap: 8px;
   font-size: 14px;
   line-height: 1.5;
-  color: #6b6b6b;
+  color: var(--text-3);
 }
 
 .actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
@@ -257,7 +306,7 @@ a { color: #313131; text-underline-offset: 4px; }
   aspect-ratio: 1;
   border-radius: 50%;
   overflow: hidden;
-  background: #e6e6e6;
+  background: var(--surface);
 }
 .photo {
   display: block;
@@ -273,14 +322,14 @@ a { color: #313131; text-underline-offset: 4px; }
   aspect-ratio: 4 / 3;
   object-fit: cover;
   object-position: top left;
-  background: #e6e6e6;
-  outline: 1px solid #e6e6e6;
+  background: var(--surface);
+  outline: 1px solid var(--surface);
   outline-offset: -1px;
   filter: grayscale(1);
 }
 
 /* ---------- Seções ---------- */
-.section-alt { background: #f5f5f5; }
+.section-alt { background: var(--band-alt); }
 
 .section-inner {
   padding-top: 96px;
@@ -311,9 +360,12 @@ a { color: #313131; text-underline-offset: 4px; }
   font-size: 14px;
   line-height: 1.5;
 }
-.facts > div { border-top: 1px solid #c2c2c2; padding: 12px 0; }
+.facts > div { border-top: 1px solid var(--line); padding: 12px 0; }
 .facts > div:first-child { border-top: 0; padding-top: 0; }
 .facts dd { margin: 4px 0 0; }
+/* Lista da Sobre alinhada à direita; no celular, embaixo do texto, volta à esquerda. */
+.facts { text-align: right; }
+@media (max-width: 900px) { .facts { text-align: left; } }
 
 .prose { display: flex; flex-direction: column; gap: 16px; }
 
@@ -325,7 +377,7 @@ a { color: #313131; text-underline-offset: 4px; }
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 24px;
 }
-.stats > li { border-top: 2px solid #313131; padding-top: 16px; }
+.stats > li { border-top: 2px solid var(--ink-2); padding-top: 16px; }
 .stat-num {
   margin: 0;
   font-family: Vidaloka, Georgia, serif;
@@ -333,19 +385,19 @@ a { color: #313131; text-underline-offset: 4px; }
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
-.stat-text { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4a4a4a; }
+.stat-text { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-2); }
 
 /* Áreas de atuação no lugar dos números: ícones do Simple Icons,
    título em Bebas e uma linha curta de texto. */
 .areas .area-icons { margin: 0; gap: 12px; }
-.areas .tech { color: #313131; }
+.areas .tech { color: var(--ink-2); }
 .area-title {
   margin: 16px 0 0;
   font-family: 'Bebas Neue', 'Arial Narrow', sans-serif;
   font-size: 26px;
   line-height: 1.1;
   letter-spacing: 0.02em;
-  color: #242424;
+  color: var(--ink);
 }
 
 /* ---------- 02 Stack ---------- */
@@ -367,7 +419,7 @@ a { color: #313131; text-underline-offset: 4px; }
   width: 80px;
   height: 80px;
   fill: none;
-  stroke: #313131;
+  stroke: var(--ink-2);
   stroke-width: 1;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -378,7 +430,7 @@ a { color: #313131; text-underline-offset: 4px; }
   margin: 12px 0 0;
   font-size: 15px;
   line-height: 1.7;
-  color: #4a4a4a;
+  color: var(--text-2);
 }
 @media (max-width: 900px) { .skills { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .skills { grid-template-columns: 1fr; } }
@@ -406,10 +458,10 @@ a { color: #313131; text-underline-offset: 4px; }
   left: var(--tl-x);
   width: 2px;
   margin-left: -1px;
-  background: #c2c2c2;
+  background: var(--line);
 }
 .timeline::after {
-  background: #313131;
+  background: var(--ink-2);
   transform: scaleY(var(--tl-progress, 0));
   transform-origin: top;
 }
@@ -430,14 +482,14 @@ a { color: #313131; text-underline-offset: 4px; }
   height: 14px;
   margin: -6px 0 0 -7px;
   box-sizing: border-box;
-  border: 2px solid #c2c2c2;
+  border: 2px solid var(--line);
   border-radius: 50%;
-  background: #f5f5f5;
+  background: var(--bg-alt);
   transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
 }
 .timeline > li.is-active::before {
-  border-color: #313131;
-  background: #313131;
+  border-color: var(--ink-2);
+  background: var(--ink-2);
   transform: scale(1.15);
 }
 .timeline .col-main { margin: 0; }
@@ -447,7 +499,7 @@ a { color: #313131; text-underline-offset: 4px; }
   font-size: 14px;
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
-  color: #6b6b6b;
+  color: var(--text-3);
   text-align: right;
 }
 
@@ -461,7 +513,7 @@ a { color: #313131; text-underline-offset: 4px; }
   .date { text-align: left; }
 }
 
-.meta { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: #6b6b6b; }
+.meta { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-3); }
 .desc { margin: 16px 0 0; }
 
 .bullets {
@@ -471,7 +523,7 @@ a { color: #313131; text-underline-offset: 4px; }
   display: flex;
   flex-direction: column;
   gap: 4px;
-  color: #4a4a4a;
+  color: var(--text-2);
 }
 
 .techs {
@@ -489,7 +541,7 @@ a { color: #313131; text-underline-offset: 4px; }
   justify-content: center;
   width: 28px;
   height: 28px;
-  color: #4a4a4a;
+  color: var(--text-2);
 }
 .chip {
   display: inline-flex;
@@ -497,7 +549,7 @@ a { color: #313131; text-underline-offset: 4px; }
   height: 28px;
   box-sizing: border-box;
   padding: 0 8px;
-  border: 1px solid #313131;
+  border: 1px solid var(--ink-2);
   font-family: Roboto, 'Helvetica Neue', Arial, sans-serif;
   font-weight: 700;
   font-size: 12px;
@@ -509,7 +561,7 @@ a { color: #313131; text-underline-offset: 4px; }
    Faixa branca da altura da tela. Esta seção usa
    uma largura maior que as outras para dar mais espaço aos projetos.
    Cada projeto, sem moldura, fica alinhado à esquerda, com o texto justificado. */
-.projects-band { background: #ffffff; }
+.projects-band { background: var(--band); }
 .projects-band .section-inner {
   max-width: 1440px;
   min-height: 100vh;
@@ -532,7 +584,7 @@ a { color: #313131; text-underline-offset: 4px; }
   text-align: left;
 }
 
-.kicker { margin: 20px 0 0; color: #6b6b6b; }
+.kicker { margin: 20px 0 0; color: var(--text-3); }
 .project .h3 { margin-top: 8px; text-transform: uppercase; }
 .project .h3::after {
   content: "";
@@ -541,13 +593,13 @@ a { color: #313131; text-underline-offset: 4px; }
   max-width: 100%;
   height: 1px;
   margin: 8px 0 0;
-  background: #c2c2c2;
+  background: var(--line);
 }
 .project-desc {
   margin: 16px 0 0;
   font-size: 14px;
   line-height: 1.6;
-  color: #4a4a4a;
+  color: var(--text-2);
   text-align: justify;
   hyphens: auto;
 }
@@ -555,7 +607,7 @@ a { color: #313131; text-underline-offset: 4px; }
 .project-foot { width: 100%; margin-top: auto; padding-top: 24px; }
 .project-foot .techs {
   margin: 0;
-  border-top: 1px solid #c2c2c2;
+  border-top: 1px solid var(--line);
   padding: 16px 0;
   justify-content: flex-start;
 }
@@ -568,23 +620,25 @@ a { color: #313131; text-underline-offset: 4px; }
 }
 
 .btn-ghost {
-  border-color: #313131;
+  border-color: var(--ink-2);
   border-radius: 0;
   padding: 0 16px;
-  color: #242424;
+  color: var(--ink);
 }
 
 /* ---------- Rodapé ----------
    Claro, com nome à esquerda e duas colunas de links (seções e contato);
-   embaixo, o copyright e o "voltar ao topo". */
+   o copyright fica embaixo da coluna Contato. */
 .site-footer {
-  background: #f5f5f5;
+  position: relative;
+  z-index: 1;
+  background: var(--band-alt);
   font-size: 14px;
   line-height: 1.5;
-  color: #4a4a4a;
+  color: var(--text-2);
 }
 .site-footer p { margin: 0; }
-.site-footer a { color: #313131; }
+.site-footer a { color: var(--ink-2); }
 
 .footer-inner {
   padding-top: 64px;
@@ -598,9 +652,9 @@ a { color: #313131; text-underline-offset: 4px; }
   font-family: Vidaloka, Georgia, serif;
   font-size: 32px;
   line-height: 1.15;
-  color: #242424;
+  color: var(--ink);
 }
-.footer-role { color: #6b6b6b; }
+.footer-role { color: var(--text-3); }
 
 .footer-col { display: flex; flex-direction: column; gap: 12px; }
 .footer-list {
@@ -619,33 +673,26 @@ a { color: #313131; text-underline-offset: 4px; }
 }
 .footer-list a:hover { text-decoration: underline; }
 
-.footer-bottom {
-  padding-top: 16px;
-  padding-bottom: 16px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 24px;
-  color: #6b6b6b;
-}
+/* Copyright embaixo da coluna Contato. */
+.footer-copy { grid-column: 3; color: var(--text-3); }
 
 @media (max-width: 767px) {
   .footer-inner { grid-template-columns: 1fr 1fr; }
   .footer-brand { grid-column: 1 / -1; }
+  .footer-copy { grid-column: 2; }
 }
 
 /* ---------- Estados (hover / foco) ---------- */
-a:hover { color: #44475a; }
-.nav-link:hover { color: #242424; }
-.btn-secondary:hover { background: #f5f5f5; color: #242424; }
-.btn-primary:hover { background: #44475a; border-color: #44475a; color: #f5f5f5; }
-.btn-ghost:hover { background: #313131; border-color: #313131; color: #f5f5f5; }
+a:hover { color: var(--hover); }
+.nav-link:hover { color: var(--ink); }
+.btn-secondary:hover { background: var(--bg-alt); color: var(--ink); }
+.btn-primary:hover { background: var(--hover); border-color: var(--hover); color: var(--on-ink); }
+.btn-ghost:hover { background: var(--ink-2); border-color: var(--ink-2); color: var(--on-ink); }
 
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
-textarea:focus-visible { outline: 2px solid #242424; outline-offset: 2px; }
+textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 
 /* ---------- Responsivo (sempre por último) ---------- */
@@ -729,4 +776,138 @@ textarea:focus-visible { outline: 2px solid #242424; outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
   .nav-link:hover .ico, .nav-list .btn:hover, .nav-list .btn:hover .ico { transform: none; }
+}
+
+/* ---------- Voltar ao topo ----------
+   Botão redondo fixo no canto inferior direito, junto da barra de rolagem.
+   Com JS, só aparece depois da primeira tela (classe .is-visible). */
+.to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--ink-2);
+  color: var(--on-ink);
+  box-shadow: 0 6px 16px var(--shadow);
+  transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.25s ease, visibility 0.3s;
+}
+.to-top:hover { background: var(--hover); transform: translateY(-2px); }
+.to-top:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.js .to-top:not(.is-visible) {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+}
+@media (max-width: 767px) {
+  .to-top { right: 16px; bottom: 16px; width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .to-top, .to-top:hover, .js .to-top:not(.is-visible) { transform: none; }
+}
+
+/* ---------- Interruptor de tema ----------
+   Pílula escura com sol e lua (Tabler Icons); a bolinha clara desliza e cobre
+   o ícone do tema atual, deixando à mostra o do tema para onde se vai. */
+.tumbler {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 56px;
+  height: 30px;
+  box-sizing: border-box;
+  padding: 0 7px;
+  border: 1px solid #4a4a4a;
+  border-radius: 30px;
+  background: #313131;
+  color: #c2c2c2;
+  cursor: pointer;
+}
+.tumbler .ico { width: 16px; height: 16px; }
+/* No canto superior esquerdo da barra; os links seguem à direita. */
+.site-nav > .tumbler { margin-right: auto; }
+.tumbler-knob {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #f5f5f5;
+  transition: transform 0.5s ease;
+  will-change: transform;
+}
+html[data-theme="dark"] .tumbler-knob { transform: translateX(26px); }
+html.theme-anim .tumbler-knob { transition: transform 0.5s ease, background-color 0.5s ease !important; }
+.tumbler:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .tumbler-knob { transition: none; }
+}
+
+/* ---------- Troca de tema em círculo ----------
+   Com a View Transitions API, o tema novo aparece num círculo que cresce
+   a partir do canto superior esquerdo (animação feita no script.js). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+
+/* ---------- Céu estrelado (tema escuro) ----------
+   Baseado em "Parallax Star background in CSS" (CodePen sarazond/LYGbwj),
+   com as cores da nossa escala. Três camadas de estrelas feitas com
+   box-shadow (geradas no script.js em --stars) sobem em velocidades
+   diferentes. O céu fica fixo atrás da página inteira; as seções por cima
+   têm fundos transparentes ou translúcidos no tema escuro (--band, --band-alt). */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at bottom, #313131 0%, #242424 70%);
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+html[data-theme="dark"] .sky { opacity: 1; }
+main { position: relative; z-index: 1; }
+
+.stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: transparent;
+  box-shadow: var(--stars, none);
+  animation: star-drift 50s linear infinite;
+}
+.stars::after {
+  content: "";
+  position: absolute;
+  top: 2000px;
+  width: inherit;
+  height: inherit;
+  background: transparent;
+  box-shadow: var(--stars, none);
+}
+.stars-sm { width: 1px; height: 1px; animation-duration: 50s; }
+.stars-md { width: 2px; height: 2px; animation-duration: 100s; }
+.stars-lg { width: 3px; height: 3px; animation-duration: 150s; }
+
+/* No tema claro o céu está invisível: pausa para não gastar processamento. */
+html:not([data-theme="dark"]) .stars { animation-play-state: paused; }
+
+@keyframes star-drift {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-2000px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stars { animation: none; }
 }

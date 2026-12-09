@@ -80,3 +80,92 @@
   window.addEventListener('resize', request);
   update();
 })();
+
+// Mostra o botão de voltar ao topo depois que a primeira tela sai de vista.
+(function () {
+  var button = document.querySelector('.to-top');
+  if (!button) return;
+  var ticking = false;
+
+  function update() {
+    ticking = false;
+    button.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.6);
+  }
+
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(update);
+  }, { passive: true });
+  update();
+})();
+
+// Interruptor de tema: alterna html[data-theme] e guarda a escolha.
+(function () {
+  var root = document.documentElement;
+  var button = document.querySelector('.tumbler');
+  if (!button) return;
+  var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var animTimer;
+
+  function sync() {
+    button.setAttribute('aria-checked', root.getAttribute('data-theme') === 'dark' ? 'true' : 'false');
+  }
+
+  function apply(next) {
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    sync();
+  }
+
+  button.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+
+    if (reduceMotion) { apply(next); return; }
+
+    // Navegadores com View Transitions: o tema novo cresce em círculo
+    // a partir do canto superior esquerdo até cobrir a tela.
+    if (document.startViewTransition) {
+      var radius = Math.hypot(window.innerWidth, window.innerHeight);
+      var transition = document.startViewTransition(function () { apply(next); });
+      transition.ready.then(function () {
+        root.animate(
+          { clipPath: ['circle(0px at 0 0)', 'circle(' + radius + 'px at 0 0)'] },
+          { duration: 700, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' }
+        );
+      });
+      return;
+    }
+
+    // Sem View Transitions: as cores mudam com uma transição suave.
+    root.classList.add('theme-anim');
+    clearTimeout(animTimer);
+    animTimer = setTimeout(function () { root.classList.remove('theme-anim'); }, 600);
+    apply(next);
+  });
+
+  sync();
+})();
+
+// Céu estrelado do tema escuro: gera as estrelas (box-shadow) das três camadas.
+(function () {
+  var sky = document.querySelector('.sky');
+  if (!sky) return;
+
+  var WIDTH = 2560;  // área onde as estrelas são espalhadas
+  var HEIGHT = 2000; // altura de cada ciclo (igual ao translate da animação)
+  var layers = [
+    { el: sky.querySelector('.stars-sm'), count: 700, color: '#9a9a9a' },
+    { el: sky.querySelector('.stars-md'), count: 200, color: '#c2c2c2' },
+    { el: sky.querySelector('.stars-lg'), count: 100, color: '#e6e6e6' }
+  ];
+
+  layers.forEach(function (layer) {
+    if (!layer.el) return;
+    var shadows = [];
+    for (var i = 0; i < layer.count; i++) {
+      shadows.push(Math.floor(Math.random() * WIDTH) + 'px ' + Math.floor(Math.random() * HEIGHT) + 'px ' + layer.color);
+    }
+    layer.el.style.setProperty('--stars', shadows.join(','));
+  });
+})();
