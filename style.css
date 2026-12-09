@@ -216,29 +216,24 @@ a { color: #313131; text-underline-offset: 4px; }
   line-height: 1.5;
 }
 
-/* Espaços reservados para imagens */
-.placeholder {
+/* Imagens */
+.photo {
+  display: block;
   width: 100%;
-  display: flex;
-  align-items: flex-end;
-  box-sizing: border-box;
-  padding: 16px;
-  font-family: Roboto, 'Helvetica Neue', Arial, sans-serif;
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.placeholder-portrait {
   max-width: 380px;
+  height: auto;
   aspect-ratio: 4 / 5;
+  object-fit: cover;
   background: #e6e6e6;
-  color: #4a4a4a;
 }
-.placeholder-shot {
+.shot {
+  display: block;
+  width: 100%;
+  height: auto;
   aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: top left;
   background: #4a4a4a;
-  color: #c2c2c2;
 }
 
 /* ---------- Seções ---------- */
