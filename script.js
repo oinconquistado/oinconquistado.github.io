@@ -205,7 +205,6 @@
     try { localStorage.setItem(KEY, value); } catch (e) {}
     if (window.clarity) {
       window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: value });
-      if (value === 'denied') window.clarity('consent', false); // apaga cookies já gravados
     }
     bar.hidden = true;
   });
