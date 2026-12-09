@@ -1,7 +1,7 @@
 /* ==========================================================
    Sebastião Neto — Currículo
    Cores: #242424 tinta · #313131 grafite · #4a4a4a / #6b6b6b texto secundário
-          #c2c2c2 linhas · #f5f5f5 fundo alternado · #f1fa8c / #8be9fd links no escuro
+          #c2c2c2 linhas · #f5f5f5 fundo alternado
    Fontes: Vidaloka (títulos), Bebas Neue (rótulos), Fira Sans (texto), Roboto (botões)
    ========================================================== */
 
@@ -33,7 +33,6 @@ a { color: #313131; text-underline-offset: 4px; }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.ico-lg { width: 24px; height: 24px; }
 .ico-inline { vertical-align: -5px; margin-right: 8px; }
 .ico-fill { fill: currentColor; stroke: none; }
 
@@ -86,7 +85,6 @@ a { color: #313131; text-underline-offset: 4px; }
   line-height: 1.1;
   letter-spacing: 0.02em;
 }
-.h3-icon { display: flex; align-items: center; gap: 8px; }
 
 .label {
   font-family: Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -128,7 +126,6 @@ a { color: #313131; text-underline-offset: 4px; }
   min-height: 44px;
 }
 
-.link-dark { color: #f1fa8c; }
 
 /* ---------- Cabeçalho ----------
    Ocupa a largura toda da janela: o menu encosta no canto direito. */
@@ -201,6 +198,9 @@ a { color: #313131; text-underline-offset: 4px; }
   box-shadow: 0 6px 16px rgba(36, 36, 36, 0.18);
 }
 .nav-list .btn:hover .ico { transform: translateX(2px) rotate(-8deg); }
+/* Baixar CV: botão escuro; no hover fica mais claro e a seta desce. */
+.nav-list .btn-cv:hover { background: #44475a; border-color: #44475a; }
+.nav-list .btn-cv:hover .ico { transform: translateY(2px); }
 
 /* ---------- Hero ----------
    Texto à esquerda e foto num círculo à direita, centralizados na altura.
@@ -273,14 +273,14 @@ a { color: #313131; text-underline-offset: 4px; }
   aspect-ratio: 4 / 3;
   object-fit: cover;
   object-position: top left;
-  background: #4a4a4a;
+  background: #e6e6e6;
+  outline: 1px solid #e6e6e6;
+  outline-offset: -1px;
+  filter: grayscale(1);
 }
 
 /* ---------- Seções ---------- */
-.section { border-top: 2px solid #313131; }
 .section-alt { background: #f5f5f5; }
-.section-dark { background: #242424; color: #f5f5f5; border-top: 0; }
-.section-dark .eyebrow { color: #9a9a9a; }
 
 .section-inner {
   padding-top: 96px;
@@ -290,23 +290,18 @@ a { color: #313131; text-underline-offset: 4px; }
   gap: 48px;
 }
 
-.section-head {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  align-items: baseline;
-}
-.section-head .eyebrow { flex: 1 1 220px; }
+.section-head { max-width: 760px; }
 
 .section-title {
-  flex: 3 1 560px;
-  min-width: 0;
   margin: 0;
+  text-transform: uppercase;
   font-family: Vidaloka, Georgia, serif;
   font-weight: 400;
   font-size: 40px;
   line-height: 1.15;
 }
+/* Título escrito como frase, sem caixa alta (seção Sobre). */
+.section-title.title-sentence { text-transform: none; }
 
 /* ---------- 01 Sobre ---------- */
 .facts {
@@ -315,22 +310,22 @@ a { color: #313131; text-underline-offset: 4px; }
   flex-direction: column;
   font-size: 14px;
   line-height: 1.5;
-  border-bottom: 1px solid #c2c2c2;
 }
 .facts > div { border-top: 1px solid #c2c2c2; padding: 12px 0; }
+.facts > div:first-child { border-top: 0; padding-top: 0; }
 .facts dd { margin: 4px 0 0; }
 
 .prose { display: flex; flex-direction: column; gap: 16px; }
 
 .stats {
   list-style: none;
-  margin: 32px 0 0;
+  margin: 64px 0 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 24px;
 }
-.stats li { border-top: 2px solid #313131; padding-top: 16px; }
+.stats > li { border-top: 2px solid #313131; padding-top: 16px; }
 .stat-num {
   margin: 0;
   font-family: Vidaloka, Georgia, serif;
@@ -340,39 +335,130 @@ a { color: #313131; text-underline-offset: 4px; }
 }
 .stat-text { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4a4a4a; }
 
+/* Áreas de atuação no lugar dos números: ícones do Simple Icons,
+   título em Bebas e uma linha curta de texto. */
+.areas .area-icons { margin: 0; gap: 12px; }
+.areas .tech { color: #313131; }
+.area-title {
+  margin: 16px 0 0;
+  font-family: 'Bebas Neue', 'Arial Narrow', sans-serif;
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: #242424;
+}
+
 /* ---------- 02 Stack ---------- */
+/* Grade 3 × 2 como a terceira seção da pen: ícone grande, título em
+   caixa alta e texto curto, tudo centralizado em cada célula. */
 .skills {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 48px 24px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 64px clamp(24px, 4vw, 64px);
 }
-.skill { border-top: 1px solid #c2c2c2; padding-top: 16px; }
-.skill p { margin: 16px 0 0; font-size: 14px; line-height: 1.7; color: #4a4a4a; }
+.skill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px 0;
+}
+.skill-ico {
+  width: 80px;
+  height: 80px;
+  fill: none;
+  stroke: #313131;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.skill .h3 { margin: 20px 0 0; font-size: 30px; text-transform: uppercase; }
+.skill p {
+  max-width: 320px;
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #4a4a4a;
+}
+@media (max-width: 900px) { .skills { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .skills { grid-template-columns: 1fr; } }
 
-/* ---------- 03 Experiência / 05 Formação ---------- */
+/* ---------- 03 Experiência ----------
+   Linha do tempo vertical entre a data e o conteúdo. A linha cinza é o
+   trilho; a escura (::after) cresce conforme a rolagem, controlada pelo
+   script.js via --tl-progress, e cada marcador se preenche quando ela passa. */
 .timeline {
+  --tl-date: 200px;   /* largura da coluna da data */
+  --tl-gap: 56px;     /* espaço onde fica a linha */
+  --tl-x: calc(var(--tl-date) + var(--tl-gap) / 2);
+  --tl-dot-top: 30px; /* altura do marcador, alinhada à primeira linha */
+  position: relative;
   list-style: none;
   margin: 0;
   padding: 0;
-  border-bottom: 1px solid #c2c2c2;
+}
+.timeline::before,
+.timeline::after {
+  content: "";
+  position: absolute;
+  top: var(--tl-dot-top);
+  bottom: 0;
+  left: var(--tl-x);
+  width: 2px;
+  margin-left: -1px;
+  background: #c2c2c2;
+}
+.timeline::after {
+  background: #313131;
+  transform: scaleY(var(--tl-progress, 0));
+  transform-origin: top;
 }
 .timeline > li {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  border-top: 1px solid #c2c2c2;
-  padding: 24px 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--tl-date) minmax(0, 1fr);
+  column-gap: var(--tl-gap);
+  padding: 24px 0 40px;
 }
-.timeline > li.compact { gap: 0 24px; padding: 12px 0; }
+.timeline > li::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: var(--tl-dot-top);
+  left: var(--tl-x);
+  width: 14px;
+  height: 14px;
+  margin: -6px 0 0 -7px;
+  box-sizing: border-box;
+  border: 2px solid #c2c2c2;
+  border-radius: 50%;
+  background: #f5f5f5;
+  transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+}
+.timeline > li.is-active::before {
+  border-color: #313131;
+  background: #313131;
+  transform: scale(1.15);
+}
 .timeline .col-main { margin: 0; }
 
 .date {
-  flex: 1 1 220px;
   margin: 0;
   font-size: 14px;
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
   color: #6b6b6b;
+  text-align: right;
+}
+
+@media (max-width: 720px) {
+  .timeline { --tl-x: 7px; }
+  .timeline > li {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 8px;
+    padding-left: 36px;
+  }
+  .date { text-align: left; }
 }
 
 .meta { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: #6b6b6b; }
@@ -418,20 +504,14 @@ a { color: #313131; text-underline-offset: 4px; }
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.section-dark .tech { color: #c2c2c2; }
-.section-dark .chip { border-color: #f5f5f5; }
 
 /* ---------- 04 Projetos ----------
-   Faixa escura da altura da tela, com textura em CSS sob um degradê,
-   e três cards iguais com borda clara e fundo translúcido. */
-.projects-band {
-  background:
-    linear-gradient(180deg, rgba(14, 14, 14, 0.9) 46%, rgba(49, 49, 49, 0.85) 100%),
-    repeating-linear-gradient(45deg, rgba(245, 245, 245, 0.12) 0 1px, transparent 1px 14px),
-    repeating-linear-gradient(-45deg, rgba(245, 245, 245, 0.12) 0 1px, transparent 1px 14px),
-    #242424;
-}
+   Faixa branca da altura da tela. Esta seção usa
+   uma largura maior que as outras para dar mais espaço aos projetos.
+   Cada projeto, sem moldura, fica alinhado à esquerda, com o texto justificado. */
+.projects-band { background: #ffffff; }
 .projects-band .section-inner {
+  max-width: 1440px;
   min-height: 100vh;
   min-height: 100svh;
   box-sizing: border-box;
@@ -440,23 +520,19 @@ a { color: #313131; text-underline-offset: 4px; }
 
 .projects {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   align-items: stretch;
-  gap: 32px clamp(24px, 4vw, 64px);
+  gap: 48px clamp(32px, 4vw, 64px);
 }
 .project {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  box-sizing: border-box;
-  padding: 16px 16px 24px;
-  border: 1px solid #f5f5f5;
-  background: rgba(33, 33, 33, 0.5);
-  text-align: center;
+  align-items: flex-start;
+  text-align: left;
 }
 
-.kicker { margin: 16px 0 0; color: #9a9a9a; }
+.kicker { margin: 20px 0 0; color: #6b6b6b; }
 .project .h3 { margin-top: 8px; text-transform: uppercase; }
 .project .h3::after {
   content: "";
@@ -464,65 +540,99 @@ a { color: #313131; text-underline-offset: 4px; }
   width: 150px;
   max-width: 100%;
   height: 1px;
-  margin: 8px auto 0;
-  background: #bfbfbf;
+  margin: 8px 0 0;
+  background: #c2c2c2;
 }
 .project-desc {
   margin: 16px 0 0;
-  width: 90%;
   font-size: 14px;
   line-height: 1.6;
-  color: #c2c2c2;
+  color: #4a4a4a;
+  text-align: justify;
+  hyphens: auto;
 }
 
 .project-foot { width: 100%; margin-top: auto; padding-top: 24px; }
 .project-foot .techs {
   margin: 0;
-  border-top: 1px solid #4a4a4a;
+  border-top: 1px solid #c2c2c2;
   padding: 16px 0;
-  justify-content: center;
+  justify-content: flex-start;
 }
 .project-links {
   margin: 0;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 8px;
 }
 
 .btn-ghost {
-  border-color: #e6e6e6;
+  border-color: #313131;
   border-radius: 0;
   padding: 0 16px;
-  color: #f5f5f5;
+  color: #242424;
 }
 
-/* ---------- Rodapé ---------- */
+/* ---------- Rodapé ----------
+   Claro, com nome à esquerda e duas colunas de links (seções e contato);
+   embaixo, o copyright e o "voltar ao topo". */
 .site-footer {
-  background: #313131;
-  color: #f5f5f5;
-  border-top: 1px solid #4a4a4a;
+  background: #f5f5f5;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #4a4a4a;
 }
+.site-footer p { margin: 0; }
+.site-footer a { color: #313131; }
+
 .footer-inner {
-  padding-top: 32px;
-  padding-bottom: 32px;
+  padding-top: 64px;
+  padding-bottom: 48px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 48px 24px;
+}
+.footer-brand { display: flex; flex-direction: column; gap: 8px; }
+.footer-name {
+  font-family: Vidaloka, Georgia, serif;
+  font-size: 32px;
+  line-height: 1.15;
+  color: #242424;
+}
+.footer-role { color: #6b6b6b; }
+
+.footer-col { display: flex; flex-direction: column; gap: 12px; }
+.footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.footer-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  text-decoration: none;
+}
+.footer-list a:hover { text-decoration: underline; }
+
+.footer-bottom {
+  padding-top: 16px;
+  padding-bottom: 16px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px 24px;
-  font-size: 14px;
-  line-height: 1.5;
-  color: #c2c2c2;
+  color: #6b6b6b;
 }
-.footer-inner p { margin: 0; }
-.footer-links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 24px;
+
+@media (max-width: 767px) {
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
 }
 
 /* ---------- Estados (hover / foco) ---------- */
@@ -530,19 +640,13 @@ a:hover { color: #44475a; }
 .nav-link:hover { color: #242424; }
 .btn-secondary:hover { background: #f5f5f5; color: #242424; }
 .btn-primary:hover { background: #44475a; border-color: #44475a; color: #f5f5f5; }
-.link-dark:hover { color: #8be9fd; }
-.btn-ghost:hover { background: #f5f5f5; border-color: #f5f5f5; color: #242424; }
+.btn-ghost:hover { background: #313131; border-color: #313131; color: #f5f5f5; }
 
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible { outline: 2px solid #242424; outline-offset: 2px; }
 
-.section-dark a:focus-visible,
-.section-dark button:focus-visible,
-.section-dark input:focus-visible,
-.section-dark textarea:focus-visible,
-.site-footer a:focus-visible { outline-color: #f5f5f5; }
 
 /* ---------- Responsivo (sempre por último) ---------- */
 @media (max-width: 900px) {

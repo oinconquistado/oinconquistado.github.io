@@ -5,7 +5,7 @@
     '.section-head',
     '.facts',
     '.prose > p',
-    '.stats li',
+    '.stats > li',
     '.skill',
     '.timeline > li',
     '.project'
@@ -44,3 +44,39 @@
   items.forEach(function (el) { observer.observe(el); });
 })();
 
+
+// Linha do tempo da Experiência: a linha escura acompanha a rolagem
+// até o meio da tela, e cada marcador alcançado fica preenchido.
+(function () {
+  var timeline = document.querySelector('.timeline');
+  if (!timeline) return;
+  var items = Array.prototype.slice.call(timeline.children);
+  var ticking = false;
+
+  function update() {
+    ticking = false;
+    var mark = window.innerHeight * 0.5;
+    var dotTop = parseFloat(getComputedStyle(timeline).getPropertyValue('--tl-dot-top')) || 0;
+    var rect = timeline.getBoundingClientRect();
+    var start = rect.top + dotTop;
+    var length = rect.bottom - start;
+    var progress = length > 0 ? (mark - start) / length : 0;
+    progress = Math.max(0, Math.min(1, progress));
+    timeline.style.setProperty('--tl-progress', progress.toFixed(4));
+
+    items.forEach(function (li) {
+      var dot = li.getBoundingClientRect().top + dotTop;
+      li.classList.toggle('is-active', dot <= mark);
+    });
+  }
+
+  function request() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(update);
+  }
+
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', request);
+  update();
+})();
