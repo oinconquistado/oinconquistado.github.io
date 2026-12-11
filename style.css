@@ -69,6 +69,47 @@ a { color: var(--ink-2); text-underline-offset: 4px; }
 
 .sprite { display: none; }
 
+/* Texto só para leitores de tela: fora da vista, mas no nome acessível. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Pular para o conteúdo: escondido acima da tela, desce ao receber foco. */
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: var(--ink-2);
+  color: var(--on-ink);
+  font-family: Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transform: translateY(calc(-100% - 16px));
+}
+.skip-link:focus { transform: none; }
+.skip-link:hover { color: var(--on-ink); background: var(--hover); }
+/* O <main> recebe foco pelo atalho, mas não precisa de contorno. */
+main:focus { outline: none; }
+
 /* ---------- Ícones ---------- */
 .ico {
   width: 20px;
@@ -571,7 +612,7 @@ a { color: var(--ink-2); text-underline-offset: 4px; }
 
 .projects {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   align-items: stretch;
   gap: 48px clamp(32px, 4vw, 64px);
 }
@@ -711,8 +752,10 @@ textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   .site-nav {
     min-height: var(--header-h);
     flex-wrap: nowrap;
-    padding: 8px 24px;
+    gap: 0 16px;
+    padding: 8px 16px;
   }
+  .nav-list .btn-cv { padding: 0 14px; white-space: nowrap; }
   .nav-list .nav-item-section,
   .nav-list .nav-item-whatsapp { display: none; }
 
@@ -759,6 +802,13 @@ textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   /* Projetos: texto alinhado à esquerda (justificado abre buracos). */
   .projects { gap: 56px; }
   .project-desc { text-align: left; hyphens: manual; }
+}
+
+/* Telas bem estreitas (até 380px): o Baixar CV perde o ícone para caber
+   na linha com o interruptor e o idioma. */
+@media (max-width: 380px) {
+  .nav-list .btn-cv { padding: 0 12px; }
+  .nav-list .btn-cv .ico { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -926,8 +976,13 @@ textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   background: #313131;
   cursor: pointer;
 }
-/* No canto superior esquerdo da barra; os links seguem à direita. */
-.site-nav > .tumbler { margin-right: auto; }
+/* Interruptor e idioma juntos no canto superior esquerdo; os links seguem à direita. */
+.nav-tools {
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
 .tumbler-knob {
   position: absolute;
   top: 3px;
@@ -941,6 +996,8 @@ textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   will-change: transform;
 }
 html[data-theme="dark"] .tumbler-knob { transform: translateX(28px) rotate(360deg); }
+/* No escuro, a borda clareia para o interruptor se destacar do fundo (contraste 3:1). */
+html[data-theme="dark"] .tumbler { border-color: #7a7a7a; }
 
 /* Os dois ícones ficam sobrepostos no centro da bolinha; só um aparece. */
 .tumbler-knob .ico {
@@ -961,6 +1018,81 @@ html.theme-anim .tumbler-knob .ico { transition: opacity 0.2s ease 0.2s, transfo
 .tumbler:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   .tumbler-knob, .tumbler-knob .ico { transition: none; }
+}
+
+/* ---------- Seletor de idioma ----------
+   Só as letras, no estilo dos rótulos: o idioma atual em tinta com um
+   traço embaixo (não depende só da cor); o outro em cinza, separado por
+   uma barra fina. */
+.lang-switch {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  font-family: Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+.lang-switch li { display: flex; align-items: center; }
+.lang-switch li + li::before {
+  content: "";
+  width: 1px;
+  height: 14px;
+  background: var(--line);
+}
+.lang-switch a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--text-2);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.lang-switch a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  width: 16px;
+  height: 2px;
+  margin-left: -8px;
+  background: currentColor;
+  transform: scaleX(0);
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.lang-switch a:hover,
+.lang-switch a[aria-current="page"] { color: var(--ink); }
+.lang-switch a:hover::after,
+.lang-switch a:focus-visible::after,
+.lang-switch a[aria-current="page"]::after { transform: scaleX(1); }
+/* Tablet e notebook pequeno: espaços menores para o menu seguir em uma linha. */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .site-nav { gap: 0 24px; }
+  .nav-list { gap: 0 16px; }
+  .nav-tools { gap: 12px; }
+  .lang-switch a { min-width: 36px; }
+}
+/* Até 959px o WhatsApp sai do topo (continua no hero), como no celular,
+   para o menu não quebrar em três linhas. */
+@media (min-width: 768px) and (max-width: 959px) {
+  .nav-list .nav-item-whatsapp { display: none; }
+}
+/* Celular: interruptor e idioma mais juntos, para caber o Baixar CV na linha. */
+@media (max-width: 767px) {
+  .nav-tools { flex-shrink: 0; gap: 8px; }
+  .lang-switch a { min-width: 36px; }
+}
+@media (max-width: 380px) {
+  .lang-switch a { min-width: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lang-switch a::after { transition: none; }
 }
 
 /* ---------- Troca de tema em círculo ----------

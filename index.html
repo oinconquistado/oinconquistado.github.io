@@ -9,6 +9,10 @@
 <meta name="theme-color" content="#242424" media="(prefers-color-scheme: dark)">
 <title>Sebastião Neto — Currículo</title>
 <meta name="description" content="Sebastião Neto, desenvolvedor full stack em Timóteo (MG). Sistemas em produção com Node.js, TypeScript, Go, Java, React e Flutter, com experiência em pagamentos e IA.">
+<!-- Versões da página em cada idioma (a em inglês fica em /en/). -->
+<link rel="alternate" hreflang="pt-BR" href="https://oinconquistado.github.io/">
+<link rel="alternate" hreflang="en" href="https://oinconquistado.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://oinconquistado.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Fira+Sans:wght@400;600;700&amp;family=Roboto:wght@500;700&amp;family=Vidaloka&amp;display=swap">
@@ -40,6 +44,9 @@
 </script>
 </head>
 <body id="topo">
+
+<!-- Atalho para quem navega pelo teclado: aparece ao receber foco. -->
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
 <!-- Ícones: definidos uma vez e reutilizados com <use href="#..."> -->
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -117,7 +124,15 @@
 
 <header class="site-header">
   <nav class="site-nav" aria-label="Principal">
-    <button class="tumbler" type="button" role="switch" aria-checked="false" aria-label="Tema escuro"><span class="tumbler-knob" aria-hidden="true"><svg class="ico ico-sun"><use href="#i-sun"/></svg><svg class="ico ico-moon"><use href="#i-moon"/></svg></span></button>
+    <div class="nav-tools">
+      <button class="tumbler" type="button" role="switch" aria-checked="false" aria-label="Tema escuro"><span class="tumbler-knob" aria-hidden="true"><svg class="ico ico-sun"><use href="#i-sun"/></svg><svg class="ico ico-moon"><use href="#i-moon"/></svg></span></button>
+      <!-- Idioma: o nome acessível começa pelas letras visíveis (PT/EN)
+           e completa com o nome do idioma, escondido na tela. -->
+      <ul class="lang-switch" aria-label="Idioma">
+        <li><a href="./" hreflang="pt-BR" lang="pt-BR" aria-current="page">PT<span class="sr-only"> – Português</span></a></li>
+        <li><a href="en/" hreflang="en" lang="en">EN<span class="sr-only"> – English</span></a></li>
+      </ul>
+    </div>
     <ul class="nav-list">
       <li class="nav-item-section"><a class="nav-link" href="#sobre"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg>Sobre</a></li>
       <li class="nav-item-section"><a class="nav-link" href="#stack"><svg class="ico" aria-hidden="true"><use href="#i-stack"/></svg>Stack</a></li>
@@ -125,12 +140,12 @@
       <li class="nav-item-section"><a class="nav-link" href="#projetos"><svg class="ico" aria-hidden="true"><use href="#i-folders"/></svg>Projetos</a></li>
       <!-- O PDF ainda não está no repositório: coloque-o em assets/cv/ com este nome. -->
       <li><a class="btn btn-primary btn-cv" href="assets/cv/curriculo-sebastiao-neto.pdf" download><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Baixar CV</a></li>
-      <li class="nav-item-whatsapp"><a class="btn btn-secondary" href="https://wa.me/5531987068396?text=Ol%C3%A1%2C%20Sebasti%C3%A3o%21%20Vi%20seu%20curr%C3%ADculo%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener"><svg class="ico ico-fill" aria-hidden="true"><use href="#b-whatsapp"/></svg>WhatsApp</a></li>
+      <li class="nav-item-whatsapp"><a class="btn btn-secondary" href="https://wa.me/5531987068396?text=Ol%C3%A1%2C%20Sebasti%C3%A3o%21%20Vi%20seu%20curr%C3%ADculo%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener"><svg class="ico ico-fill" aria-hidden="true"><use href="#b-whatsapp"/></svg>WhatsApp<span class="sr-only"> (abre em nova aba)</span></a></li>
     </ul>
   </nav>
 </header>
 
-<main>
+<main id="conteudo" tabindex="-1">
 
   <!-- Hero -->
   <section class="hero container" aria-labelledby="nome">
@@ -141,7 +156,7 @@
       <p class="location"><svg class="ico" aria-hidden="true"><use href="#i-map-pin"/></svg>Timóteo, MG</p>
       <div class="actions">
         <a class="btn btn-primary" href="#projetos">Ver projetos<svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-        <a class="btn btn-secondary" href="https://wa.me/5531987068396?text=Ol%C3%A1%2C%20Sebasti%C3%A3o%21%20Vi%20seu%20curr%C3%ADculo%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener"><svg class="ico ico-fill" aria-hidden="true"><use href="#b-whatsapp"/></svg>Falar no WhatsApp</a>
+        <a class="btn btn-secondary" href="https://wa.me/5531987068396?text=Ol%C3%A1%2C%20Sebasti%C3%A3o%21%20Vi%20seu%20curr%C3%ADculo%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener"><svg class="ico ico-fill" aria-hidden="true"><use href="#b-whatsapp"/></svg>Falar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
       </div>
       <ul class="social">
         <li><a class="icon-link" href="https://github.com/oinconquistado"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>github.com/oinconquistado</a></li>
@@ -246,7 +261,7 @@
       <ol class="timeline">
 
         <li>
-          <p class="date"><svg class="ico ico-inline" aria-hidden="true"><use href="#i-calendar"/></svg>11/2026 — hoje</p>
+          <p class="date"><svg class="ico ico-inline" aria-hidden="true"><use href="#i-calendar"/></svg><time datetime="2026-11">11/2026</time> — hoje</p>
           <div class="col-main">
             <h3 class="h3">Desenvolvedor full stack</h3>
             <p class="meta">Monitoring Kids · Freelancer · <a href="https://www.monitoringkids.com.br">monitoringkids.com.br</a></p>
@@ -266,7 +281,7 @@
         </li>
 
         <li>
-          <p class="date"><svg class="ico ico-inline" aria-hidden="true"><use href="#i-calendar"/></svg>03/2026 — 05/2026</p>
+          <p class="date"><svg class="ico ico-inline" aria-hidden="true"><use href="#i-calendar"/></svg><time datetime="2026-03">03/2026</time> — <time datetime="2026-05">05/2026</time></p>
           <div class="col-main">
             <h3 class="h3">Desenvolvedor full stack</h3>
             <p class="meta">Aerovision Dronee · Freelancer · <a href="https://www.aerovisiondronee.com.br">aerovisiondronee.com.br</a></p>
@@ -287,7 +302,7 @@
         </li>
 
         <li>
-          <p class="date"><svg class="ico ico-inline" aria-hidden="true"><use href="#i-calendar"/></svg>08/2024 — 02/2026</p>
+          <p class="date"><svg class="ico ico-inline" aria-hidden="true"><use href="#i-calendar"/></svg><time datetime="2024-08">08/2024</time> — <time datetime="2026-02">02/2026</time></p>
           <div class="col-main">
             <h3 class="h3">Desenvolvedor full stack</h3>
             <p class="meta">Axion</p>
@@ -309,7 +324,7 @@
         </li>
 
         <li>
-          <p class="date"><svg class="ico ico-inline" aria-hidden="true"><use href="#i-calendar"/></svg>08/2022 — 07/2023</p>
+          <p class="date"><svg class="ico ico-inline" aria-hidden="true"><use href="#i-calendar"/></svg><time datetime="2022-08">08/2022</time> — <time datetime="2023-07">07/2023</time></p>
           <div class="col-main">
             <h3 class="h3">Desenvolvedor full stack</h3>
             <p class="meta">TerraQ Engenharia</p>
@@ -331,7 +346,7 @@
         </li>
 
         <li>
-          <p class="date"><svg class="ico ico-inline" aria-hidden="true"><use href="#i-calendar"/></svg>10/2021 — 06/2022</p>
+          <p class="date"><svg class="ico ico-inline" aria-hidden="true"><use href="#i-calendar"/></svg><time datetime="2021-10">10/2021</time> — <time datetime="2022-06">06/2022</time></p>
           <div class="col-main">
             <h3 class="h3">Desenvolvedor full stack</h3>
             <p class="meta">Inforbyte Tecnologia · Presencial</p>
@@ -360,7 +375,7 @@
         </li>
 
         <li>
-          <p class="date"><svg class="ico ico-inline" aria-hidden="true"><use href="#i-calendar"/></svg>01/2021 — 10/2021</p>
+          <p class="date"><svg class="ico ico-inline" aria-hidden="true"><use href="#i-calendar"/></svg><time datetime="2021-01">01/2021</time> — <time datetime="2021-10">10/2021</time></p>
           <div class="col-main">
             <h3 class="h3">Desenvolvedor full stack</h3>
             <p class="meta">Link Agência Digital · Presencial</p>
@@ -463,8 +478,8 @@
       <p class="footer-name">Sebastião Neto</p>
       <p class="footer-role">Desenvolvedor full stack · Timóteo, MG</p>
     </div>
-    <nav class="footer-col" aria-label="Seções">
-      <p class="label">Seções</p>
+    <nav class="footer-col" aria-labelledby="rodape-secoes">
+      <p class="label" id="rodape-secoes">Seções</p>
       <ul class="footer-list">
         <li><a href="#sobre">Sobre</a></li>
         <li><a href="#stack">Stack</a></li>
@@ -475,7 +490,7 @@
     <div class="footer-col">
       <p class="label">Contato</p>
       <ul class="footer-list">
-        <li><a class="icon-link" href="https://wa.me/5531987068396?text=Ol%C3%A1%2C%20Sebasti%C3%A3o%21%20Vi%20seu%20curr%C3%ADculo%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener"><svg class="ico ico-fill" aria-hidden="true"><use href="#b-whatsapp"/></svg>WhatsApp</a></li>
+        <li><a class="icon-link" href="https://wa.me/5531987068396?text=Ol%C3%A1%2C%20Sebasti%C3%A3o%21%20Vi%20seu%20curr%C3%ADculo%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener"><svg class="ico ico-fill" aria-hidden="true"><use href="#b-whatsapp"/></svg>WhatsApp<span class="sr-only"> (abre em nova aba)</span></a></li>
         <li><a class="icon-link" href="https://linkedin.com/in/ssneto"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
         <li><a class="icon-link" href="https://github.com/oinconquistado"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li>
       </ul>
