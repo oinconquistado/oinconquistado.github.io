@@ -115,13 +115,19 @@
   update();
 })();
 
-// Interruptor de tema: alterna html[data-theme] e guarda a escolha.
+// Tema: segue o do sistema e acompanha quando ele muda. O interruptor
+// guarda uma escolha manual só enquanto ela difere do sistema.
 (function () {
   var root = document.documentElement;
   var button = document.querySelector('.tumbler');
   if (!button) return;
   var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var systemDark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)');
   var animTimer;
+
+  function systemTheme() {
+    return systemDark && systemDark.matches ? 'dark' : 'light';
+  }
 
   function sync() {
     button.setAttribute('aria-checked', root.getAttribute('data-theme') === 'dark' ? 'true' : 'false');
@@ -129,8 +135,31 @@
 
   function apply(next) {
     root.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
+    try {
+      if (next === systemTheme()) localStorage.removeItem('theme');
+      else localStorage.setItem('theme', next);
+    } catch (e) {}
     sync();
+  }
+
+  function fadeTo(next) {
+    if (reduceMotion) { apply(next); return; }
+    root.classList.add('theme-anim');
+    clearTimeout(animTimer);
+    animTimer = setTimeout(function () { root.classList.remove('theme-anim'); }, 600);
+    apply(next);
+  }
+
+  // O sistema mudou (ex.: modo escuro automático ao anoitecer): a página
+  // acompanha, e a mudança mais recente vence a escolha manual antiga.
+  if (systemDark) {
+    var onSystemChange = function () {
+      var next = systemTheme();
+      if (root.getAttribute('data-theme') === next) { apply(next); return; }
+      fadeTo(next);
+    };
+    if (systemDark.addEventListener) systemDark.addEventListener('change', onSystemChange);
+    else if (systemDark.addListener) systemDark.addListener(onSystemChange);
   }
 
   button.addEventListener('click', function () {
@@ -155,10 +184,7 @@
     }
 
     // Sem View Transitions: as cores mudam com uma transição suave.
-    root.classList.add('theme-anim');
-    clearTimeout(animTimer);
-    animTimer = setTimeout(function () { root.classList.remove('theme-anim'); }, 600);
-    apply(next);
+    fadeTo(next);
   });
 
   sync();
