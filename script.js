@@ -129,8 +129,13 @@
     return systemDark && systemDark.matches ? 'dark' : 'light';
   }
 
+  var metas = document.querySelectorAll('meta[name="theme-color"]');
+
+  // Interruptor e cor da barra do navegador acompanham o tema atual.
   function sync() {
-    button.setAttribute('aria-checked', root.getAttribute('data-theme') === 'dark' ? 'true' : 'false');
+    var dark = root.getAttribute('data-theme') === 'dark';
+    button.setAttribute('aria-checked', dark ? 'true' : 'false');
+    for (var i = 0; i < metas.length; i++) metas[i].content = dark ? '#242424' : '#ffffff';
   }
 
   function apply(next) {

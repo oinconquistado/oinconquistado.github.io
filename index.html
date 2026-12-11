@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Cor da barra do navegador (mobile, PWA, Safari). Sem JS, segue o sistema;
+     com JS, o script abaixo e o script.js as alinham ao tema da página. -->
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#242424" media="(prefers-color-scheme: dark)">
 <title>Sebastião Neto — Currículo</title>
 <meta name="description" content="Sebastião Neto, desenvolvedor full stack em Timóteo (MG). Sistemas em produção com Node.js, TypeScript, Go, Java, React e Flutter, com experiência em pagamentos e IA.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,6 +23,10 @@
       theme = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
     root.setAttribute('data-theme', theme);
+    // As duas metas recebem a cor do tema escolhido, para valer mesmo
+    // quando a escolha manual difere do sistema.
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < metas.length; i++) metas[i].content = theme === 'dark' ? '#242424' : '#ffffff';
   })(document.documentElement);
 </script>
 <script src="script.js" defer></script>
