@@ -217,3 +217,19 @@
     layer.el.style.setProperty('--stars', shadows.join(','));
   });
 })();
+
+// Registro de visita no ipinfo. O /lite/me devolve o IP de quem chamou, então
+// a consulta sai do navegador do visitante e o ipinfo enxerga o IP dele (o JS
+// não teria como descobrir isso sozinho). Nada é gravado neste site: o painel
+// do ipinfo mostra só números agregados (total de consultas, países e redes).
+// A API Lite é ilimitada; a /json gastaria a cota mensal da conta.
+(function () {
+  var TOKEN = '7fc5557f2bc4c4';
+  if (!window.fetch) return;
+
+  fetch('https://api.ipinfo.io/lite/me', {
+    headers: { Authorization: 'Bearer ' + TOKEN },
+    credentials: 'omit',
+    keepalive: true // conclui a consulta mesmo se a pessoa sair da página
+  }).catch(function () {}); // a resposta não é usada; interessa a consulta
+})();
